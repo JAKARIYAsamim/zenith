@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --color-z-violet: #7A28D8;
+  --color-z-violet-dark: #5A18A8;
+  --color-z-magenta: #E5197F;
+  --color-z-magenta-dark: #C00E69;
+  --color-z-gold: #C77A0E;
+  --color-z-teal: #0B8270;
+  --color-z-ink: #190931;
+  --color-z-ink-2: #3A2A57;
+  --color-z-muted: #534070;
+  --color-z-bg: #F5F1FB;
+  --color-z-surface: #FFFFFF;
+  --color-z-line: #DBCDEE;
+
+  --radius-card: 16px;
+  --radius-btn: 10px;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-z-ink bg-z-surface antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-z-ink tracking-tight;
+  }
+
+  /* Custom selection */
+  ::selection {
+    @apply bg-z-violet text-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-z-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-z-line);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-z-violet);
+}
