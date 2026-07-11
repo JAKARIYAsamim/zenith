@@ -1,8 +1,37 @@
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { Card } from './ui/Card';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
 import { Bell, ArrowRight } from 'lucide-react';
+
+const CountUpStat = ({ value }: { value: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const [display, setDisplay] = useState(match ? `0${match[2]}` : value);
+
+  useEffect(() => {
+    if (!isInView || !match) return;
+    const target = parseFloat(match[1]);
+    const suffix = match[2];
+    const isInt = Number.isInteger(target);
+    const duration = 1200;
+    const start = performance.now();
+    let frame: number;
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      setDisplay(`${isInt ? Math.round(current) : current.toFixed(1)}${suffix}`);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [isInView]);
+
+  return <div ref={ref}>{match ? display : value}</div>;
+};
 
 const stats = [
   { value: "85%", label: "of global employers demand verified skills" },
@@ -53,7 +82,7 @@ export const ContextAndFuture = () => {
                 className="pt-8 md:pt-0 md:px-8 first:pt-0 md:first:pl-0 flex flex-col items-center md:items-start text-center md:text-left"
               >
                 <div className="text-4xl md:text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-z-violet to-z-magenta mb-3">
-                  {stat.value}
+                  <CountUpStat value={stat.value} />
                 </div>
                 <div className="text-lg font-sans text-z-ink-2 max-w-[250px]">
                   {stat.label}
@@ -83,10 +112,10 @@ export const ContextAndFuture = () => {
             {upcoming.map((course, idx) => (
               <motion.div
                 key={course.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.15, ease: "easeOut" }}
+                initial={{ opacity: 0, y: 60, x: idx % 2 === 0 ? -30 : 30, rotate: idx % 2 === 0 ? -4 : 4 }}
+                whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.7, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative h-[420px] rounded-[32px] overflow-hidden bg-z-ink shadow-sm hover:shadow-xl hover:shadow-z-violet/10 transition-shadow duration-500"
               >
                 {/* Background Image */}

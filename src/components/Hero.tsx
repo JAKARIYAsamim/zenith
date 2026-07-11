@@ -1,19 +1,37 @@
-import { motion } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useRef } from 'react';
 import { Button } from './ui/Button';
 import { Search, ShieldCheck, Award, BookOpen } from 'lucide-react';
 
+const headlineWords = ["Skills", "the", "world", "recognises."];
+const easeOutExpo: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export const Hero = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+
   return (
-    <section 
-      className="relative mt-20 overflow-hidden bg-cover bg-center flex flex-col items-center justify-between w-full min-h-[700px] lg:min-h-0 lg:aspect-[16/9] py-6 md:py-8 lg:py-10"
-      style={{ backgroundImage: 'url("https://res.cloudinary.com/dyalnmjj5/image/upload/v1783601270/ChatGPT_Image_Jul_9_2026_06_46_53_PM_zrpqwt.png")' }}
+    <section
+      ref={sectionRef}
+      className="relative mt-20 overflow-hidden flex flex-col items-center justify-between w-full min-h-[700px] lg:min-h-0 lg:aspect-[16/9] py-6 md:py-8 lg:py-10"
     >
-      {/* Glow behind text to improve readability */}
-      <div className="absolute top-0 inset-x-0 h-[50%] bg-gradient-to-b from-white/70 via-white/40 to-transparent pointer-events-none" />
-      <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[90%] max-w-[1000px] h-[400px] bg-white/60 blur-[100px] rounded-full pointer-events-none" />
+      {/* Parallax background */}
+      <motion.div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: 'url("https://res.cloudinary.com/dyalnmjj5/image/upload/v1783691775/ChatGPT_Image_Jul_10_2026_07_54_29_PM_ntbbbo.png")',
+          y: bgY,
+          scale: bgScale,
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col items-center text-center w-full h-full flex-1">
-        
+
         {/* Top Text Section */}
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
           <motion.div
@@ -26,17 +44,28 @@ export const Hero = () => {
             </span>
           </motion.div>
 
-          <motion.h1 
-            className="text-3xl md:text-4xl lg:text-[40px] xl:text-[48px] leading-[1.1] font-display font-bold text-gray-900 max-w-3xl text-balance mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            Skills the world recognises. <br className="hidden md:block"/>
-            <span className="text-[#6D32D1]">
+          <h1 className="text-3xl md:text-4xl lg:text-[40px] xl:text-[48px] leading-[1.1] font-display font-bold text-gray-900 max-w-3xl text-balance mb-4">
+            {headlineWords.map((word, i) => (
+              <motion.span
+                key={word}
+                className="inline-block mr-[0.3em] last:mr-0"
+                initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.55, delay: 0.15 + i * 0.08, ease: easeOutExpo }}
+              >
+                {word}
+              </motion.span>
+            ))}
+            <br className="hidden md:block"/>
+            <motion.span
+              className="text-[#6D32D1] relative inline-block"
+              initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.6, delay: 0.55, ease: easeOutExpo }}
+            >
               Careers Bangladesh deserves.
-            </span>
-          </motion.h1>
+            </motion.span>
+          </h1>
 
           <motion.p 
             className="text-base md:text-lg lg:text-lg text-gray-700 max-w-2xl mx-auto text-balance mb-6 font-sans leading-relaxed"

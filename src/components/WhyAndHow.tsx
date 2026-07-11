@@ -19,7 +19,7 @@ const steps = [
 
 export const WhyAndHow = () => {
   return (
-    <section className="py-24 bg-white">
+    <section id="about" className="py-24 bg-white scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Why Zenith */}
@@ -45,9 +45,16 @@ export const WhyAndHow = () => {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="flex flex-col items-center text-center p-6"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-z-violet/10 flex items-center justify-center text-z-violet mb-6">
+                  <motion.div
+                    className="w-16 h-16 rounded-2xl bg-z-violet/10 flex items-center justify-center text-z-violet mb-6"
+                    initial={{ opacity: 0, scale: 0.4, rotate: -30 }}
+                    whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                    viewport={{ once: true }}
+                    whileHover={{ rotate: 8, scale: 1.08 }}
+                    transition={{ type: "spring", stiffness: 220, damping: 14, delay: idx * 0.1 + 0.1 }}
+                  >
                     <Icon size={32} strokeWidth={1.5} />
-                  </div>
+                  </motion.div>
                   <h3 className="text-xl font-display font-bold text-z-ink mb-3">{pillar.title}</h3>
                   <p className="text-z-ink-2 font-sans">{pillar.desc}</p>
                 </motion.div>
@@ -73,7 +80,7 @@ export const WhyAndHow = () => {
 
             <div className="space-y-6">
               {steps.map((step, idx) => (
-                <motion.div 
+                <motion.div
                   key={idx}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}

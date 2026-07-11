@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { motion, useMotionValue, useMotionTemplate } from 'motion/react';
+import type { MouseEvent } from 'react';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
 
@@ -24,10 +25,20 @@ const testimonials = [
 ];
 
 export const BottomSections = () => {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const spotlight = useMotionTemplate`radial-gradient(500px circle at ${mouseX}px ${mouseY}px, rgba(255,255,255,0.18), transparent 70%)`;
+
+  const handleCtaMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
   return (
     <>
       {/* Testimonials */}
-      <section className="py-24 relative overflow-hidden bg-white">
+      <section id="testimonials" className="py-24 relative overflow-hidden bg-white scroll-mt-24">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-z-bg/50 rounded-l-[100px] -z-10" />
         <div className="absolute -left-20 top-20 w-[500px] h-[500px] bg-z-violet/5 rounded-full blur-[100px] -z-10" />
         
@@ -46,10 +57,10 @@ export const BottomSections = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Featured Testimonial */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="md:col-span-7 relative group"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-z-violet to-z-violet-dark rounded-[32px] transform transition-transform duration-500 group-hover:scale-[1.02] -z-10" />
@@ -84,10 +95,10 @@ export const BottomSections = () => {
               {testimonials.slice(1).map((t, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: 30, rotate: 3 }}
+                  whileInView={{ opacity: 1, x: 0, rotate: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.2 }}
+                  transition={{ type: "spring", stiffness: 120, damping: 16, delay: idx * 0.2 + 0.2 }}
                   className="bg-white p-8 md:p-10 rounded-[32px] border border-z-line hover:border-z-violet/30 transition-colors shadow-sm relative overflow-hidden group h-full flex flex-col justify-between"
                 >
                   <div className="absolute top-0 right-0 w-32 h-32 bg-z-bg rounded-bl-full -z-10 transition-transform duration-500 group-hover:scale-110" />
@@ -112,15 +123,21 @@ export const BottomSections = () => {
 
       {/* Final CTA */}
       <section className="py-24 px-6 bg-white relative">
-        <div className="max-w-6xl mx-auto relative rounded-[40px] overflow-hidden">
+        <div
+          className="max-w-6xl mx-auto relative rounded-[40px] overflow-hidden"
+          onMouseMove={handleCtaMouseMove}
+        >
           {/* Background Elements */}
           <div className="absolute inset-0 bg-z-ink z-0" />
           <div className="absolute inset-0 bg-gradient-to-br from-z-violet/60 to-z-magenta/40 z-0 mix-blend-overlay" />
-          
+
+          {/* Cursor-tracking spotlight */}
+          <motion.div className="absolute inset-0 z-0 pointer-events-none" style={{ background: spotlight }} />
+
           {/* Abstract floating shapes */}
           <div className="absolute -top-32 -left-32 w-96 h-96 bg-z-magenta/40 rounded-full blur-[100px] z-0 animate-pulse" />
           <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-z-violet/40 rounded-full blur-[100px] z-0 animate-pulse" style={{ animationDelay: '1s' }} />
-          
+
           {/* Noise/Texture Overlay */}
           <div className="absolute inset-0 opacity-[0.04] z-0" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
 

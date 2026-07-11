@@ -3,18 +3,38 @@ import { Button } from './ui/Button';
 
 export const PartnerSection = () => {
   return (
-    <section className="py-20 bg-white border-y border-z-line">
+    <section id="partners" className="py-20 bg-white border-y border-z-line scroll-mt-24">
       {/* Trust Strip */}
       <div className="max-w-7xl mx-auto px-6 mb-24">
         <p className="text-center text-sm font-sans font-bold text-z-muted uppercase tracking-wider mb-8">
           Recognised & Trusted By
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-          <div className="text-2xl font-display font-bold text-z-ink">VTCT Skills</div>
-          <div className="text-2xl font-display font-bold text-z-ink flex items-center gap-2">
-            City & Guilds <span className="text-xs font-sans text-z-gold bg-z-gold/10 px-2 py-1 rounded-full uppercase tracking-wider ml-1">Coming Soon</span>
-          </div>
-        </div>
+        <motion.div
+          className="flex flex-wrap justify-center items-center gap-12 md:gap-24 grayscale hover:grayscale-0 transition-all duration-500"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
+          <motion.img
+            src="https://res.cloudinary.com/dyalnmjj5/image/upload/v1783690883/logo_dz3yh8.svg"
+            alt="VTCT Skills"
+            className="h-12 w-auto object-contain"
+            variants={{ hidden: { opacity: 0, scale: 0.7, y: 12 }, visible: { opacity: 0.6, scale: 1, y: 0 } }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <motion.div
+            className="flex items-center gap-2"
+            variants={{ hidden: { opacity: 0, scale: 0.7, y: 12 }, visible: { opacity: 0.6, scale: 1, y: 0 } }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              src="https://res.cloudinary.com/dyalnmjj5/image/upload/v1783690977/city_guilds_logo_group_endorsement_rgb_png-png_rfzcwf.png"
+              alt="City & Guilds"
+              className="h-12 w-auto object-contain"
+            />
+            <span className="text-xs font-sans text-z-gold bg-z-gold/10 px-2 py-1 rounded-full uppercase tracking-wider ml-1">Coming Soon</span>
+          </motion.div>
+        </motion.div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -24,9 +44,15 @@ export const PartnerSection = () => {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <div className="w-24 h-24 bg-z-violet/10 rounded-2xl flex items-center justify-center mb-8">
+          <motion.div
+            className="w-24 h-24 bg-z-violet/10 rounded-2xl flex items-center justify-center mb-8"
+            initial={{ opacity: 0, scale: 0.5, rotate: -15 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.15 }}
+          >
             <span className="font-display font-bold text-3xl text-z-violet">VTCT</span>
-          </div>
+          </motion.div>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-z-ink mb-6">
             Official VTCT Partner
           </h2>
@@ -44,18 +70,18 @@ export const PartnerSection = () => {
 
         <motion.div
           className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-z-bg border border-z-line group"
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }}
+          whileInView={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Placeholder for authentic Bangladeshi learner imagery with violet duotone */}
-          <div className="absolute inset-0 bg-z-violet mix-blend-color z-10 opacity-40 group-hover:opacity-0 transition-opacity duration-500"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-z-ink/80 to-transparent z-20 opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
-          <img 
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+          <div className="absolute inset-0 bg-z-violet mix-blend-color z-10 opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-z-ink/80 to-transparent z-20 opacity-80 transition-opacity duration-500"></div>
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
             alt="Students collaborating"
-            className="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500"
+            className="object-cover w-full h-full group-hover:grayscale transition-all duration-500"
           />
           <div className="absolute bottom-8 left-8 z-30">
             <p className="text-white font-sans font-medium">Globally Standardised. Locally Delivered.</p>
